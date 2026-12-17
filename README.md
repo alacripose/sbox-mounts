@@ -23,7 +23,7 @@ Games are ordered within each engine by the share of applicable features support
 | [Artifact Foundry](https://store.steampowered.com/app/1269260) | `artifactfoundry` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [CATLINES](https://store.steampowered.com/app/5300870) | `catlines` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [Counter-Strike 2](https://store.steampowered.com/app/730) | `cs2` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [Deadlock](https://store.steampowered.com/app/1422450) | `deadlock` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| [Deadlock](https://store.steampowered.com/app/1422450) | `deadlock` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | [Dota 2](https://store.steampowered.com/app/570) | `dota2` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [Dota Underlords](https://store.steampowered.com/app/1046930) | `underlords` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [Half-Life: Alyx](https://store.steampowered.com/app/546560) | `hlalyx` | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |

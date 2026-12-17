@@ -39,6 +39,16 @@ sealed class Content( GameMount mount, string scope = null, Content parent = nul
 			if ( archive.Read( file ) is { } bytes ) yield return bytes;
 	}
 
+	/// <summary>Archive files under a folder with a suffix such as ".vmdl_c", for content a mount builds into other resources.</summary>
+	public IEnumerable<string> FindFiles( string folder, string suffix )
+	{
+		if ( archives is not { } sources ) yield break;
+		foreach ( var archive in sources )
+			foreach ( var file in archive.Files )
+				if ( file.StartsWith( folder, StringComparison.OrdinalIgnoreCase ) && file.EndsWith( suffix, StringComparison.OrdinalIgnoreCase ) )
+					yield return file;
+	}
+
 	public bool IsDisposed => archives is null;
 
 	public void Index( MountContext context, string path, string[] dependencies )
@@ -102,7 +112,7 @@ sealed class Content( GameMount mount, string scope = null, Content parent = nul
 
 	bool IVpkFilter.IncludeFolder( string extension, string folder )
 	{
-		if ( extension is "vdata_c" or "txt" ) return folder == "scripts";
+		if ( extension is "vdata_c" or "txt" ) return folder.Equals( "scripts", StringComparison.OrdinalIgnoreCase ) || folder.StartsWith( "scripts/", StringComparison.OrdinalIgnoreCase );
 		if ( extension == "vsurf_c" ) return true;
 		if ( extension == "vsndevts_c" ) return folder == "soundevents" || folder.StartsWith( "soundevents/", StringComparison.Ordinal );
 		if ( extension == "vpk" ) return folder == "maps";
