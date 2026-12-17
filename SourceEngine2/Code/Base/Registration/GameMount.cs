@@ -23,6 +23,9 @@ abstract partial class GameMount : BaseGameMount
 
 	internal virtual bool IsParticlePrefab( string path ) => false;
 
+	/// <summary>Adds prefabs a game builds from its own content, such as spawnable NPCs or weapons.</summary>
+	internal virtual void RegisterPrefabs( MountContext context, Content content ) { }
+
 	/// <summary>An optional archive of additional resources specific to this map.</summary>
 	internal virtual string GetMapDependencyArchive( string name, string worldFolder ) => null;
 
@@ -47,6 +50,7 @@ abstract partial class GameMount : BaseGameMount
 	{
 		content = new Content( this );
 		content.Index( context, ContentPath, DependencyArchives );
+		RegisterPrefabs( context, content );
 		IsMounted = true;
 		return Task.CompletedTask;
 	}
